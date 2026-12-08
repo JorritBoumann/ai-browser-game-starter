@@ -7,6 +7,15 @@ description: Check the game against what web game portals and gameplay recorders
 
 Publishing needs the owner's clear yes. This skill only checks and reports. Write the result to `progress/release-check.md` as a table: item, pass or fail, evidence.
 
+## First: run the audit
+
+```bash
+npm run build
+npx --yes github:JorritBoumann/browser-game-audit dist --json > progress/audit.json
+```
+
+It needs a browser once: `npx playwright install chromium`. The audit covers most of the items below by measurement: first download, blank canvas, phone and touch, iframe on another origin, blocked storage, subfolder, pause and sound, errors, portal size limits. Every failed check in `audit.json` has an id, the numbers and what to do. Fix those first, then go through what a tool cannot see.
+
 ## Build
 
 - [ ] `npm run check` passes on a clean clone (`npm ci`).

@@ -26,3 +26,21 @@ jobs:
         with:
           name: test-results
           path: test-results/
+
+  # Plays the built game in a real browser and scores it: loading, rendering, input, phone, embedding, pausing.
+  # https://github.com/JorritBoumann/browser-game-audit
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: JorritBoumann/browser-game-audit@main
+        with:
+          target: dist
+          min-score: 90

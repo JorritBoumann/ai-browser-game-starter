@@ -54,7 +54,7 @@ Other agents (Codex, Gemini CLI) read `AGENTS.md` and follow the same rules.
 - `npm test`: Playwright on desktop and phone profiles against the production build. It checks that the canvas is not blank, that the loop runs, that a seed is deterministic, that the game pauses on blur, that both renderers work, that draw calls stay in budget, and that a bot can score with real keyboard and touch input.
 - `npm run shoot`: screenshots of every game state on both profiles, for the critic to look at.
 - `npm run size`: the first download against a budget.
-- CI runs all of it on every push.
+- CI runs all of it on every push, then audits the built game with [browser-game-audit](https://github.com/JorritBoumann/browser-game-audit): a scored report on loading, phone support, embedding and pausing, and a failed build under 90.
 
 **Notes that stay current**
 
