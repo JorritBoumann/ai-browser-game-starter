@@ -102,7 +102,8 @@ async function boot(): Promise<void> {
     },
     (alpha, dt) => {
       frame += 1;
-      view.update(world.phase === 'playing' ? alpha : 1, dt);
+      // Paused means everything holds still, the idle animation included: nothing moves that the player cannot act on.
+      view.update(world.phase === 'playing' ? alpha : 1, world.phase === 'paused' ? 0 : dt);
       hud.draw(world, controls.stick, {
         best,
         muted: audio.muted,
