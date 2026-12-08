@@ -1,0 +1,22 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+artifacts/
+*.log
+.DS_Store
+
+# Secrets never go in the repo
+.env
+.env.*
+*.key
+.mcp.json
+
+# Heavy round media stays local (see progress/README.md)
+progress/**/*.webm
+progress/**/*.mp4
+progress/**/*.wav
+progress/**/*.zip
+
+# Downloaded or generated originals; only optimised files in public/ are committed
+asset-src/

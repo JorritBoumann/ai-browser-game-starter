@@ -1,0 +1,32 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #101826;
+  overflow: hidden;
+  /* Stop the page from scrolling, zooming or selecting text under a finger. */
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fatal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 2rem;
+  color: #dbe6f5;
+  font: 500 1.1rem system-ui, sans-serif;
+  text-align: center;
+}

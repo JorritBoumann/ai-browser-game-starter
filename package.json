@@ -1,0 +1,34 @@
+{
+  "name": "ai-browser-game-starter",
+  "version": "0.1.0",
+  "description": "A playable Three.js browser game plus the agent setup to turn it into your own with Claude Code.",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "sim": "node scripts/simulate.ts",
+    "shoot": "node scripts/shoot.mjs",
+    "size": "node scripts/size.mjs",
+    "check": "npm run build && npm run sim && npm run size && npm test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/pngjs": "^6.0.5",
+    "@types/three": "^0.187.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  }
+}
