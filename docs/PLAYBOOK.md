@@ -16,7 +16,11 @@ One gap per round. Drone Dash took 48 rounds; the rounds that tried to fix three
 
 Feedback from the person who owns the game goes into the round verbatim. "You do your best but time runs out" is a better brief than any paraphrase of it. In that round the builder first checked the claim (every one of 32 bot runs ended on the clock), then gave the run a finish line.
 
-A second model as an extra reviewer is cheap and catches different things. Have it write its review into the same round folder.
+A second model as an extra reviewer is cheap and catches different things. Have it write its review into the same round folder. When a piece has failed two rounds, let the second model build its own version in a separate branch and have a fresh critic choose. Its review is input for the critic, not a verdict.
+
+Run the work in sequence with one owner per concern. A wide parallel fan-out of builders looks fast and produces merge conflicts and a game nobody has seen whole.
+
+Give the critic a bar to compare against: three to five screenshots of the look to beat in `reference/`. "Is this good" gets a polite yes. "Which of these two would a player pick, blind" gets an answer. Keep going until yours wins or you decide to stop.
 
 ## 2. Judge the build the player gets
 
@@ -28,6 +32,8 @@ A second model as an extra reviewer is cheap and catches different things. Have 
 ## 3. Look at the pixels
 
 The worst bug in Drone Dash's first round produced no error at all: with bloom on, the 3D view went a flat orange for more than half of all frames. The HUD stayed up, the tests were green, the game was unplayable. It was found by reading pixels back after each frame.
+
+Stills are not enough for anything that moves. Physics, camera and game feel have to be judged over time: a few seconds of video, or positions sampled across frames. And frame time gets measured every round with a real performance trace, because a game slows down one effect at a time.
 
 So the smoke test in this repo measures pixel variety, the critic opens its screenshots, and screenshots are retaken until they show a real frame. Treat every post-processing effect as guilty until it has been seen working on both renderers.
 
@@ -91,6 +97,12 @@ Portals serve the game from a folder you do not control, inside an iframe, often
 
 Log every asset that was not written in this repo in `ASSETS.md` the moment it is added: source, author, licence, and for generated assets the tool and plan. Free tiers of generation tools often exclude commercial use. CC0 libraries (Poly Pizza, Poly Haven, Kenney) are the safe default for props.
 
-## 12. Keep the trail
+## 12. Pin and gate the tools
 
-Each round leaves `builder.md`, `critic.md` and screenshots in `progress/round-N/`. It costs nothing and it is the only way to answer "why is it like this" forty rounds later. It also makes the next critic better: it can read what the last one asked for.
+Pin the browser and MCP server versions and update them on purpose. A critic whose browser changed between rounds is measuring the tool, not the game.
+
+Make the agent ask before anything that spends money or publishes: paid generation beyond a handful of assets, any deploy command, any platform registration. Skill packs tend to offer deployment as the natural next step. It is a decision, not a step.
+
+## 13. Keep the trail
+
+Each round leaves `builder.md`, `critic.md` and screenshots in `progress/round-N/`. It costs nothing and it is the only way to answer "why is it like this" forty rounds later. It also makes the next critic better: it can read what the last one asked for. `npm run progress` turns the folders into one page you can scroll.

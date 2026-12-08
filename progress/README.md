@@ -8,4 +8,6 @@ One folder per round: `round-1/`, `round-2/`, and so on. Each holds:
 - `critic/`: the critic's own test scripts and logs.
 - `<model>-review.md`: second opinions, when asked for.
 
+`npm run progress` builds `progress.html` from these folders: all rounds on one page, newest first.
+
 Reports and small screenshots are committed. Video, audio and raw captures are ignored by git; if you want to keep them, use Git LFS.

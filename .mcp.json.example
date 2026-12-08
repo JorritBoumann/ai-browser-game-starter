@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.83"]
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@1.10.1"]
+    },
+    "meshy": {
+      "command": "npx",
+      "args": ["-y", "@meshy-ai/meshy-mcp-server@0.6.4"],
+      "env": { "MESHY_API_KEY": "${MESHY_API_KEY:-}" }
+    },
+    "pixellab": {
+      "type": "http",
+      "url": "https://api.pixellab.ai/mcp",
+      "headers": { "Authorization": "Bearer ${PIXELLAB_API_KEY:-}" }
+    },
+    "retro-diffusion": {
+      "type": "http",
+      "url": "https://mcp.retrodiffusion.ai/mcp",
+      "headers": { "Authorization": "Bearer ${RETRODIFFUSION_API_KEY:-}" }
+    },
+    "elevenlabs": {
+      "type": "http",
+      "url": "https://api.us.elevenlabs.io/v1/mcp"
+    },
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender==2.1.9"],
+      "env": { "DISABLE_TELEMETRY": "true" }
+    }
+  }
+}

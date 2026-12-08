@@ -20,7 +20,11 @@ npm run dev          # http://127.0.0.1:5173
 Then, in [Claude Code](https://claude.com/claude-code) from this folder:
 
 ```
-Use the new-game skill. I want a game where you ...
+Use the new-game skill. Build [GAME IDEA] on this starter.
+Reference bar: the screenshots in reference/[name]/.
+You are the lead. Split the game into the smallest pieces that can be judged on their own.
+For each piece run the game-builder, then the game-critic in a fresh context.
+Keep going until ours wins against the reference or I stop you.
 ```
 
 Other agents (Codex, Gemini CLI) read `AGENTS.md` and follow the same rules.
@@ -42,7 +46,8 @@ Other agents (Codex, Gemini CLI) read `AGENTS.md` and follow the same rules.
 - `CLAUDE.md`: the rules, most of them traced to something that went wrong on an earlier game.
 - Two subagents: `game-builder` makes one change, `game-critic` plays the production build in a fresh context and names the next biggest gap. The builder never grades its own work.
 - Four skills: `new-game`, `game-round`, `portal-ready`, `refresh-stack`.
-- `progress/round-N/`: a written trail of every round.
+- `.mcp.json.example`: browser, 3D, pixel art, audio and Blender tools for the agent, pinned and reading keys from the environment. `.claude/settings.json` makes the agent ask before it deploys or spends.
+- `progress/round-N/`: a written trail of every round, and `npm run progress` to see it on one page.
 
 **Checks that catch what agents miss**
 
@@ -68,6 +73,7 @@ Other agents (Codex, Gemini CLI) read `AGENTS.md` and follow the same rules.
 | `npm test` | Browser tests, desktop and phone |
 | `npm run shoot -- progress/round-1/shots` | Screenshots of every state |
 | `npm run size` | Download size against the budget |
+| `npm run progress` | Builds `progress.html` from the round folders |
 | `npm run check` | Build, balance run, size and tests |
 
 The first `npm test` needs a browser: `npx playwright install chromium`. To use an installed Chrome instead, set `PW_CHANNEL=chrome`.

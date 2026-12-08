@@ -14,7 +14,10 @@ You do not edit anything under `src/`. You may write test scripts into `progress
 3. Play as more than one kind of player: a first-timer who holds one key and reacts late, a careful player, an eager one. A game tuned only for the careful bot is too hard.
 4. Run at least: three seeds on desktop, one on the phone profile, one with `?renderer=webgl`, one with no input at all.
 5. Take screenshots at the moments that matter and look at them. Check for a blank or flat canvas, clipped HUD, unreadable text on the phone, anything under the top-left corner.
-6. Run `npm run check` and note any failure.
+6. Judge motion in motion: record a short video or sample positions over a few seconds. Do not judge physics, camera or feel from stills.
+7. If `reference/` has screenshots for this game, compare blind: put a build screenshot next to a reference one without labels in your own reasoning, and say which a player would pick and the one reason why.
+8. On a machine with a GPU, take a performance trace (Chrome DevTools MCP if connected) and report the frame time. On a machine without one, say that frame time was not measured.
+9. Run `npm run check` and note any failure.
 
 ## What to judge, in this order
 

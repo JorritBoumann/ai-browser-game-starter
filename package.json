@@ -11,7 +11,8 @@
     "sim": "node scripts/simulate.ts",
     "shoot": "node scripts/shoot.mjs",
     "size": "node scripts/size.mjs",
-    "check": "npm run build && npm run sim && npm run size && npm test"
+    "check": "npm run build && npm run sim && npm run size && npm test",
+    "progress": "node scripts/progress.mjs"
   },
   "license": "MIT",
   "dependencies": {

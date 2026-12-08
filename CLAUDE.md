@@ -16,6 +16,7 @@ A game a stranger enjoys in the first 30 seconds, on a laptop and on a phone hel
 | `npm test` | Playwright against the production build: smoke, budgets, determinism, a bot playtest with real input, desktop and phone. |
 | `npm run shoot -- progress/round-N/shots` | Screenshots of every state on desktop and phone, plus `report.json`. |
 | `npm run size` | What a player downloads, against the budget. |
+| `npm run progress` | Rebuilds `progress.html`: every round's reports and screenshots on one page. |
 | `npm run check` | All of the above except screenshots. Run it before every commit. |
 
 No GPU or no Playwright browser on the machine: `npx playwright install chromium`, or set `PW_CHANNEL=chrome` to use an installed Chrome.
@@ -40,7 +41,11 @@ Work in rounds. One round is one change the player would notice. The `game-round
 3. **Criticise.** The `game-critic` subagent, in a fresh context, plays the production build with real input and writes `progress/round-N/critic.md` with a verdict and the next biggest gap. The critic does not edit source.
 4. **Commit and push** the round, pass or fail, with the reports.
 
-The builder never grades its own work. A second model (Codex, Gemini) as an extra critic is welcome when a round touches feel or visuals.
+The builder never grades its own work.
+
+- **One owner per concern, in sequence.** A round with one builder beats five builders in parallel editing the same files. Fan out only for independent pieces.
+- **A reference bar.** Put three to five screenshots of the look to beat in `reference/<game>/`. The critic compares blind: which would a player pick, and why. With no reference, name a genre bar and say so in the report.
+- **Second models.** Another model (Codex, Gemini) is an extra critic, and a rescue builder when a piece still fails after two rounds: let it try in its own git branch, then have a fresh critic compare both versions and keep the better one. Its findings are input for the critic, never a pass or fail by themselves. Details in `docs/TOOLS.md`.
 
 ## Rules that came from real failures
 
@@ -60,6 +65,9 @@ These come from earlier games, and most of them cost at least one round there. `
 12. **End a run on a card with a next step**: the result, one tip based on what went wrong, the seed, and how to play again. A short input lockout stops the held key from skipping it.
 13. **Leave the top-left corner clear.** Portals put a back button there.
 14. **One Playwright worker.** Parallel WebGL contexts fight for the GPU and timed tests flake.
+15. **Judge motion in motion.** Physics, camera and feel cannot be judged from stills. Record a few seconds or sample positions over time.
+16. **Measure frame time every round**, on a machine with a GPU, with a performance trace. A slow frame creeps in one effect at a time.
+17. **Pin the tools.** Browser and MCP server versions are pinned and updated on purpose, so a round's result is not changed by a tool update.
 
 ## Budgets
 
@@ -88,9 +96,9 @@ The installed version is in `package.json` (r187 when this was written). The API
 Procedural first: geometry in code, textures drawn to a canvas, sound synthesised. Bring in a generated or downloaded asset only when a critic names art or audio as the biggest gap. Then:
 
 - Log every outside asset in `ASSETS.md` with source, author, licence and the tool or prompt that made it. No entry, no commit.
-- Check the licence allows commercial use. Free tiers of generation tools often do not.
+- Check the licence allows commercial use. Free tiers of generation tools often do not: for example Meshy's free plan is CC BY and ElevenLabs' free plan is non-commercial with attribution. Log the plan, and replace free-tier assets before a commercial release.
 - Models as meshopt-compressed GLB, textures as KTX2, audio as Ogg or MP3. Lazy-load anything not needed for the first ten seconds.
-- Never commit an API key. Keys live in the environment or the MCP config outside the repo.
+- Never commit an API key. Keys live in the shell environment; `.mcp.json` reads them from there and is git-ignored anyway. Before every commit, search `git diff --cached` for key shapes (`msy_`, `rdpk-`, `sk-`, `Bearer `).
 
 ## Legal line
 
@@ -98,7 +106,7 @@ Study how other games work. Never copy their code, art, names or characters. No 
 
 ## Do not, without the owner's clear yes
 
-- Publish the game anywhere, or make a private repo public.
+- Publish or deploy the game anywhere, register it on a platform, or make a private repo public. Some skill packs suggest deploying as a default next step; do not follow that without a yes.
 - Add a portal SDK, ads, analytics or any network request to a third party.
 - Spend paid generation credits beyond a handful of assets.
 - Weaken or delete a test to get a round to pass.

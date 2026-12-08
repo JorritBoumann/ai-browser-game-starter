@@ -20,3 +20,10 @@ progress/**/*.zip
 
 # Downloaded or generated originals; only optimised files in public/ are committed
 asset-src/
+
+# Reference screenshots of other games are for local study only
+reference/**/*.png
+reference/**/*.jpg
+reference/**/*.jpeg
+reference/**/*.webp
+progress.html

@@ -1,0 +1,19 @@
+{
+  "env": {
+    "DISABLE_TELEMETRY": "1",
+    "DO_NOT_TRACK": "1"
+  },
+  "permissions": {
+    "ask": [
+      "mcp__elevenlabs",
+      "Bash(npx here.now:*)",
+      "Bash(npx vercel:*)",
+      "Bash(npx gh-pages:*)",
+      "Bash(npx partykit deploy:*)",
+      "Bash(npx wrangler:*)",
+      "Bash(npm run deploy:*)",
+      "Bash(gh repo edit:*)"
+    ]
+  },
+  "disableClaudeAiConnectors": true
+}
