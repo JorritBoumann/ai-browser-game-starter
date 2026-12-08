@@ -11,10 +11,9 @@ import { createView, type View } from './game/view.ts';
 import { createHud } from './ui/hud.ts';
 
 const params = new URLSearchParams(location.search);
-const canvas = document.querySelector<HTMLCanvasElement>('#game')!;
-
 async function boot(): Promise<void> {
-  const { renderer, info } = await createRenderer(canvas, params.get('renderer') === 'webgl');
+  // The renderer hands back the canvas in use: a fresh element if a failed WebGPU start was replaced by WebGL.
+  const { renderer, info, canvas } = await createRenderer(document.querySelector<HTMLCanvasElement>('#game')!, params.get('renderer') === 'webgl');
   const controls = createControls(canvas);
   const audio = createAudio();
   const hud = createHud();
@@ -137,6 +136,7 @@ async function boot(): Promise<void> {
         beacons: world.beacons.map((b) => ({ x: b.x, z: b.z, taken: b.taken })),
         drones: world.drones.map((d) => ({ x: d.x, z: d.z })),
         backend: info.backend,
+        fallbackReason: info.fallbackReason,
         embedded,
         drawCalls: renderer.info.render.drawCalls,
         triangles: renderer.info.render.triangles,

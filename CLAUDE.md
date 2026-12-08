@@ -86,6 +86,7 @@ Share geometry and materials. More than about 20 copies of a thing is an `Instan
 The installed version is in `package.json` (r187 when this was written). The API moves every release, and training data lags.
 
 - Import from `three/webgpu`, never mix it with imports from `three`. `WebGPURenderer` uses WebGPU where available and falls back to WebGL 2. Test both: `?renderer=webgl` forces the fallback.
+- Having `navigator.gpu` does not mean WebGPU works. Keep the checks in `src/core/renderer.ts` (software adapter, failed start, lost device) and the test in `tests/webgpu.spec.ts`.
 - Custom shaders are TSL (`three/tsl`). `ShaderMaterial`, `RawShaderMaterial` and `onBeforeCompile` do not work on `WebGPURenderer`.
 - Post-processing is `RenderPipeline` (the old name `PostProcessing` is deprecated). `Clock` is deprecated in favour of `Timer`. `PCFSoftShadowMap` is gone.
 - Before using an API you have not used in this repo, read it in `node_modules/three/src` or the official docs. three.js publishes `llms.txt` docs for this purpose.

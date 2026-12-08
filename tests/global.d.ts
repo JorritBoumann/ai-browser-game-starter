@@ -12,6 +12,7 @@ type GameDiagnostics = {
   beacons: { x: number; z: number; taken: boolean }[];
   drones: { x: number; z: number }[];
   backend: 'webgpu' | 'webgl2';
+  fallbackReason: string | null;
   embedded: boolean;
   drawCalls: number;
   triangles: number;
